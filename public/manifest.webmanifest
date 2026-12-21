@@ -1,7 +1,7 @@
 {
-  "name": "Kodeboom JS",
+  "name": "Kodeboom Python",
   "short_name": "Kodeboom",
-  "description": "Aprende JavaScript rompiéndolo.",
+  "description": "Aprende Python rompiéndolo.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#fff4e0",
