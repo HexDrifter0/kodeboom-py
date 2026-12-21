@@ -2,12 +2,14 @@
 // The page kills this worker on timeout and starts a fresh one.
 import { loadPyodide } from 'pyodide';
 import { installDriver, runCode, type PyLike } from './py-core';
+import { lockWorkerGlobals } from './worker-lock';
 
 const post = (m: unknown) => (self as unknown as Worker).postMessage(m);
 
 const ready = (async () => {
   const py = (await loadPyodide({ indexURL: '/pyodide/', stdout: () => {}, stderr: () => {} })) as unknown as PyLike;
   installDriver(py);
+  lockWorkerGlobals(); // Pyodide is loaded; nothing below needs network or storage
   return py;
 })();
 
