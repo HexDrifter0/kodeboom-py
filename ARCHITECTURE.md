@@ -40,3 +40,12 @@ Level text lives in the language packs. Code inside levels (starter code, expect
 ## Tests
 
 `bun run test` runs every level against real Pyodide: starter code, the break edit, a correct fix and a wrong/hardcoded fix, in every UI language (through the code-word map). Plus driver tests (blocked bridges, fresh globals, line numbers, output cap) and the headers test.
+
+## Pre-release security review
+
+Backfilled on 2026-12-21 with DeepSeek (a different AI from the one that built it), against 12 points: secrets, headers/CSP, CORS, rate limits, upload limits, deps, debug off, private files, sandbox escape/input validation, XSS, storage/privacy, CI security.
+
+Result: 2 FAIL, fixed.
+
+- #9 sandbox: `sys.modules['js'] = None` can be undone (`del sys.modules['js']; import js`). Accepted as a soft barrier; the real boundary is now the worker: after Pyodide loads, `src/worker-lock.ts` removes fetch/XHR/WebSocket/importScripts/indexedDB/caches/etc. from the worker scope, so reaching `js` gives nothing useful (verified in the browser: all `None`).
+- #12 CI: actions pinned to commit SHAs, audit at moderate.
